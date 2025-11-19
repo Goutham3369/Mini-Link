@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MiniLink - URL Shortener</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9; }
+        input { padding: 10px; width: 60%; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; background: #d4edda; border: 1px solid #c3e6cb; color: #155724; display: inline-block; }
+        
+        /* New Styles for the Table */
+        table { margin: 50px auto; border-collapse: collapse; width: 80%; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #333; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>🔗 MiniLink Pro</h1>
+    
+    <form method="POST">
+        <input type="text" name="long_url" placeholder="https://..." required>
+        <button type="submit">Shorten It!</button>
+    </form>
+
+    {% if short_url %}
+    <div class="result">
+        <p><b>Link Created!</b></p>
+        <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+    </div>
+    {% endif %}
+
+    <h2>📊 Live Analytics</h2>
+    <table>
+        <tr>
+            <th>Short Code</th>
+            <th>Original URL</th>
+            <th>Total Clicks</th>
+        </tr>
+        {% for link in links %}
+        <tr>
+            <td><a href="{{ request.host_url }}{{ link['short_code'] }}" target="_blank">{{ link['short_code'] }}</a></td>
+            <td>{{ link['long_url'][:50] }}...</td> <td style="font-weight: bold; color: #007bff;">{{ link['clicks'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
